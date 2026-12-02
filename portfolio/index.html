@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VARUN — Developer Portfolio</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --black: #080808;
+        --white: #f6f5f2;
+        --red: #e50914;
+        --gray: #a7a7a7;
+        --line: rgba(255, 255, 255, 0.15);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 85px;
+      }
+      body {
+        margin: 0;
+        background: var(--white);
+        color: var(--black);
+        font-family: "DM Sans", sans-serif;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      .navbar {
+        background: rgba(8, 8, 8, 0.96);
+        border-bottom: 1px solid var(--line);
+        padding: 15px 0;
+      }
+      .brand {
+        font: 900 25px "Barlow Condensed";
+        letter-spacing: 1px;
+        color: #fff;
+      }
+      .brand span {
+        color: var(--red);
+      }
+      .nav-link {
+        font-size: 11px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: #ddd !important;
+        margin-left: 18px;
+      }
+      .nav-link:hover {
+        color: var(--red) !important;
+      }
+      .navbar-toggler {
+        border-color: #555;
+      }
+      .navbar-toggler-icon {
+        filter: invert(1);
+      }
+      .hero {
+        background: var(--black);
+        color: white;
+        min-height: 650px;
+        padding: 145px 0 85px;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero:after {
+        content: "";
+        position: absolute;
+        width: 530px;
+        height: 530px;
+        border: 1px solid rgba(229, 9, 20, 0.45);
+        border-radius: 50%;
+        right: 7%;
+        top: 80px;
+        box-shadow:
+          0 0 0 35px rgba(229, 9, 20, 0.035),
+          0 0 0 75px rgba(229, 9, 20, 0.025);
+      }
+      .hero-inner {
+        position: relative;
+        z-index: 2;
+      }
+      .hero-copy {
+        position: relative;
+        z-index: 3;
+      }
+      .kicker {
+        font-size: 11px;
+        letter-spacing: 4px;
+        color: #bbb;
+        text-transform: uppercase;
+      }
+      .hero-title {
+        font: 900 clamp(78px, 14vw, 190px)/0.77 "Barlow Condensed";
+        letter-spacing: -5px;
+        text-transform: uppercase;
+        margin: 30px 0 25px;
+        position: relative;
+        z-index: 2;
+      }
+      .hero-title .outline {
+        color: transparent;
+        -webkit-text-stroke: 1.5px #f4f4f4;
+      }
+      .hero-title .red {
+        color: var(--red);
+      }
+      .hero-copy {
+        max-width: 470px;
+        color: #aaa;
+        font-size: 14px;
+        line-height: 1.9;
+      }
+      .hero-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 28px;
+      }
+      .btn-red {
+        background: var(--red);
+        border: 1px solid var(--red);
+        color: #fff;
+        padding: 13px 22px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+      }
+      .btn-red:hover {
+        background: transparent;
+        color: #fff;
+      }
+      .btn-line {
+        border: 1px solid #666;
+        color: #fff;
+        padding: 13px 22px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+      }
+      .btn-line:hover {
+        border-color: var(--red);
+        color: var(--red);
+      }
+      .hero-side {
+        position: absolute;
+        right: 4%;
+        bottom: 0;
+        width: min(48%, 620px);
+        height: 94%;
+        z-index: 1;
+        text-align: center;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        pointer-events: none;
+      }
+      .hero-side:before {
+        content: "";
+        position: absolute;
+        width: 75%;
+        height: 68%;
+        right: 8%;
+        bottom: 0;
+        background: radial-gradient(
+          ellipse,
+          rgba(229, 9, 20, 0.42),
+          rgba(229, 9, 20, 0.12) 42%,
+          transparent 72%
+        );
+        filter: blur(25px);
+        z-index: -1;
+      }
+      .hero-photo {
+        height: 100%;
+        width: 100%;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        overflow: hidden;
+      }
+      .hero-photo img {
+        height: 100%;
+        width: 100%;
+        object-fit: contain;
+        object-position: center bottom;
+        display: block;
+        filter: contrast(1.04) saturate(0.92);
+        mix-blend-mode: screen;
+      }
+      .hero-side small {
+        position: absolute;
+        bottom: 22px;
+        right: 6%;
+        color: #aaa;
+        letter-spacing: 4px;
+        font-size: 9px;
+        text-shadow: 0 2px 8px #000;
+      }
+      .ticker {
+        background: var(--red);
+        color: #fff;
+        overflow: hidden;
+        white-space: nowrap;
+        padding: 13px 0;
+        font: 800 18px "Barlow Condensed";
+        letter-spacing: 3px;
+      }
+      .ticker span {
+        padding: 0 25px;
+      }
+      .section {
+        padding: 100px 0;
+      }
+      .dark {
+        background: var(--black);
+        color: #fff;
+      }
+      .section-kicker {
+        font-size: 10px;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: var(--red);
+        font-weight: 700;
+      }
+      .heading {
+        font: 900 clamp(48px, 7vw, 85px)/0.9 "Barlow Condensed";
+        text-transform: uppercase;
+        letter-spacing: -1px;
+        margin: 16px 0 25px;
+      }
+      .heading .red {
+        color: var(--red);
+      }
+      .intro {
+        color: #777;
+        max-width: 650px;
+        font-size: 14px;
+        line-height: 1.9;
+      }
+      .dark .intro {
+        color: #aaa;
+      }
+      .about-panel {
+        border-left: 4px solid var(--red);
+        padding: 8px 0 8px 25px;
+        color: #aaa;
+        font-size: 14px;
+        line-height: 2;
+      }
+      .info-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-top: 28px;
+      }
+      .info {
+        border-top: 1px solid #ddd;
+        padding-top: 12px;
+      }
+      .info small {
+        display: block;
+        color: #888;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        font-size: 9px;
+      }
+      .info strong {
+        font-size: 13px;
+        overflow-wrap: anywhere;
+      }
+      .skills-wrap {
+        background: #efeeeb;
+      }
+      .skill-box {
+        border-top: 3px solid var(--black);
+        padding: 23px 20px;
+        background: #fff;
+        height: 100%;
+      }
+      .skill-box h3 {
+        font: 800 26px "Barlow Condensed";
+        text-transform: uppercase;
+        margin-bottom: 15px;
+      }
+      .pill {
+        display: inline-block;
+        border: 1px solid #d8d8d8;
+        padding: 8px 11px;
+        margin: 3px;
+        font-size: 11px;
+        font-weight: 600;
+      }
+      .project-card {
+        background: #111;
+        color: white;
+        height: 100%;
+        position: relative;
+        padding: 28px;
+        border-bottom: 4px solid var(--red);
+        transition: 0.25s;
+      }
+      .project-card:hover {
+        transform: translateY(-7px);
+      }
+      .project-no {
+        font: 800 13px "Barlow Condensed";
+        color: var(--red);
+        letter-spacing: 2px;
+      }
+      .project-card h3 {
+        font: 800 30px/1 "Barlow Condensed";
+        text-transform: uppercase;
+        margin: 25px 0 12px;
+      }
+      .project-card p {
+        color: #aaa;
+        font-size: 13px;
+        line-height: 1.8;
+      }
+      .tags {
+        color: #eee;
+        font-size: 10px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+      .timeline {
+        border-left: 1px solid #555;
+        margin-left: 7px;
+        padding-left: 25px;
+      }
+      .timeline-item {
+        position: relative;
+        padding: 0 0 28px;
+      }
+      .timeline-item:before {
+        content: "";
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background: var(--red);
+        border-radius: 50%;
+        left: -31px;
+        top: 5px;
+      }
+      .timeline-item h3 {
+        font: 700 23px "Barlow Condensed";
+        text-transform: uppercase;
+        margin-bottom: 4px;
+      }
+      .timeline-item p {
+        color: #aaa;
+        font-size: 12px;
+        margin: 0;
+      }
+      .contact-band {
+        background: var(--red);
+        color: white;
+        padding: 75px 0;
+      }
+      .contact-band .heading {
+        margin-bottom: 10px;
+      }
+      .contact-link {
+        color: white;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+        font-size: 13px;
+        overflow-wrap: anywhere;
+      }
+      footer {
+        background: #080808;
+        color: #888;
+        padding: 22px 0;
+        font-size: 10px;
+        letter-spacing: 1px;
+      }
+      @media (max-width: 991px) {
+        .hero {
+          min-height: 650px;
+        }
+        .hero-side {
+          right: 0;
+          width: 48%;
+          height: 78%;
+          opacity: 0.62;
+        }
+        .hero-title {
+          font-size: clamp(75px, 17vw, 140px);
+        }
+      }
+      @media (max-width: 575px) {
+        .section {
+          padding: 125px 0 75px;
+          min-height: 760px;
+        }
+        .hero:after {
+          right: -250px;
+          top: 150px;
+        }
+        .hero-side {
+          right: -2%;
+          bottom: 0;
+          width: 76%;
+          height: 54%;
+          opacity: 0.75;
+        }
+        .hero-side small {
+          font-size: 7px;
+          bottom: 12px;
+        }
+        .hero-title {
+          letter-spacing: -2px;
+        }
+        .info-grid {
+          grid-template-columns: 1fr;
+        }
+        .nav-link {
+          margin: 0;
+          padding: 9px 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+      <div class="container">
+        <a class="brand" href="#home">Varun<span>.Dev</span></a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#nav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="nav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+            <li class="nav-item">
+              <a class="nav-link" href="#about">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#skills">Skills</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#projects">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#journey">Journey</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Contact</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <header class="hero" id="home">
+      <div class="container hero-inner">
+        <div class="kicker">Aspiring Full Stack Developer · India</div>
+        <h1 class="hero-title">
+          VARUN<br /><span class="outline">DEVELO</span
+          ><span class="red">PER</span>
+        </h1>
+        <p class="hero-copy">
+          I’m Varun S, a Computer Science graduate passionate about building
+          responsive web experiences and learning full-stack technologies.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-red" href="#projects">Explore Projects ↗</a
+          ><a class="btn-line" href="#contact">Get In Touch</a>
+        </div>
+      </div>
+      <div class="hero-side">
+        <div class="hero-photo">
+          <img
+            src="varun-hero.png"
+            alt="Varun S portrait"
+          />
+        </div>
+        <small>DESIGN · DEVELOP · LEARN</small>
+      </div>
+    </header>
+    <div class="ticker">
+      <marquee scrollamount="7">
+        HTML5 ✳ CSS3 ✳ JAVASCRIPT ✳ REACT.JS ✳ ANGULAR ✳ BOOTSTRAP ✳ NODE.JS ✳
+        EXPRESS.JS ✳ MONGODB ✳ MERN STACK ✳ MEAN STACK ✳
+      </marquee>
+    </div>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="row g-5 align-items-start">
+          <div class="col-lg-5">
+            <div class="section-kicker">01 / Who I Am</div>
+            <h2 class="heading">ABOUT<br /><span class="red">ME.</span></h2>
+            <p class="intro">
+              A little introduction, built from the details in my resume.
+            </p>
+          </div>
+          <div class="col-lg-7">
+            <div class="about-panel">
+              I’m an aspiring Full Stack Developer with a B.Sc. in Computer
+              Science. I have a foundation in frontend and backend web
+              development and enjoy creating responsive, user-friendly websites.
+              I’m familiar with the MERN and MEAN stacks and continuously work
+              to improve my development skills.
+            </div>
+            <div class="info-grid">
+              <div class="info">
+                <small>Name</small><strong>Varun S</strong>
+              </div>
+              <div class="info">
+                <small>Education</small><strong>B.Sc. Computer Science</strong>
+              </div>
+              <div class="info">
+                <small>Phone</small><strong>9500778726</strong>
+              </div>
+              <div class="info">
+                <small>Email</small><strong>vvaarrunn26@gmail.com</strong>
+              </div>
+              <div class="info">
+                <small>GitHub</small
+                ><strong
+                  ><a href="https://github.com/Varundev1715" target="_blank"
+                    >Varundev1715 ↗</a
+                  ></strong
+                >
+              </div>
+              <div class="info">
+                <small>LinkedIn</small
+                ><strong
+                  ><a
+                    href="https://www.linkedin.com/in/varundev1715/"
+                    target="_blank"
+                    >varundev1715 ↗</a
+                  ></strong
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section skills-wrap" id="skills">
+      <div class="container">
+        <div class="section-kicker">02 / My Toolkit</div>
+        <h2 class="heading">TECHNICAL <span class="red">SKILLS.</span></h2>
+        <p class="intro mb-5">Technologies and tools listed in my resume.</p>
+        <div class="row g-3">
+          <div class="col-md-6 col-lg-4">
+            <div class="skill-box">
+              <h3>Frontend</h3>
+              <span class="pill">HTML5</span><span class="pill">CSS3</span
+              ><span class="pill">JavaScript</span
+              ><span class="pill">React.js</span
+              ><span class="pill">Angular</span
+              ><span class="pill">Bootstrap</span>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="skill-box">
+              <h3>Backend</h3>
+              <span class="pill">Node.js</span
+              ><span class="pill">Express.js</span>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="skill-box">
+              <h3>Database & Stacks</h3>
+              <span class="pill">MongoDB</span
+              ><span class="pill">MERN Stack</span
+              ><span class="pill">MEAN Stack</span>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="skill-box">
+              <h3>Tools</h3>
+              <span class="pill">VS Code</span><span class="pill">Git</span
+              ><span class="pill">GitHub</span>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="skill-box">
+              <h3>Design</h3>
+              <span class="pill">Figma</span><span class="pill">Canva</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dark" id="projects">
+      <div class="container">
+        <div class="section-kicker">03 / What I Have Built</div>
+        <h2 class="heading">SELECTED <span class="red">PROJECTS.</span></h2>
+        <p class="intro mb-5">Projects listed in my resume.</p>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <article class="project-card">
+              <div class="project-no">PROJECT 01</div>
+              <h3>BoltsTech — Web Services Website</h3>
+              <p>
+                A website created to present web development services with a
+                modern web design.
+              </p>
+              <div class="tags">HTML · CSS · Bootstrap</div>
+            </article>
+          </div>
+          <div class="col-md-6">
+            <article class="project-card">
+              <div class="project-no">PROJECT 02</div>
+              <h3>Personal Portfolio Website</h3>
+              <p>
+                A personal portfolio website built to showcase projects and
+                skills using HTML, CSS and Bootstrap.
+              </p>
+              <div class="tags">HTML · CSS · Bootstrap</div>
+            </article>
+          </div>
+          <div class="col-md-6">
+            <article class="project-card">
+              <div class="project-no">PROJECT 03</div>
+              <h3>To-Do List App</h3>
+              <p>
+                An interactive to-do list application using JavaScript, DOM
+                manipulation and event handling.
+              </p>
+              <div class="tags">JavaScript · DOM</div>
+            </article>
+          </div>
+          <div class="col-md-6">
+            <article class="project-card">
+              <div class="project-no">PROJECT 04</div>
+              <h3>Responsive Landing Page</h3>
+              <p>
+                A mobile-friendly landing page created using HTML and CSS with
+                modern layout techniques.
+              </p>
+              <div class="tags">HTML · CSS · Responsive Design</div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="journey">
+      <div class="container">
+        <div class="section-kicker">04 / My Background</div>
+        <h2 class="heading">
+          EDUCATION &amp; <span class="red">EXPERIENCE.</span>
+        </h2>
+        <div class="row g-5 mt-3">
+          <div class="col-lg-6">
+            <h3
+              class="mb-4"
+              style="font: 800 28px &quot;Barlow Condensed&quot;"
+            >
+              EDUCATION
+            </h3>
+            <div class="timeline">
+              <div class="timeline-item">
+                <h3>B.Sc. Computer Science</h3>
+                <p>Bharathidasan University · 2023–2026</p>
+              </div>
+              <div class="timeline-item">
+                <h3>12th Standard (HSC)</h3>
+                <p>
+                  Government Boys Higher Secondary School, Kothamangalam ·
+                  2022–2023
+                </p>
+              </div>
+              <div class="timeline-item">
+                <h3>10th Standard (SSLC)</h3>
+                <p>
+                  Government Boys Higher Secondary School, Kothamangalam ·
+                  2020–2021
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <h3
+              class="mb-4"
+              style="font: 800 28px &quot;Barlow Condensed&quot;"
+            >
+              EXPERIENCE
+            </h3>
+            <div class="timeline">
+              <div class="timeline-item">
+                <h3>Process Quality – Data Entry</h3>
+                <p>Royal Enfield</p>
+              </div>
+            </div>
+            <h3
+              class="mt-3 mb-3"
+              style="font: 800 28px &quot;Barlow Condensed&quot;"
+            >
+              CERTIFICATION
+            </h3>
+            <p class="intro">
+              Infosys — Basics of Python; Object-Oriented Programming (OOP)
+              using Python.
+            </p>
+            <h3
+              class="mt-4 mb-3"
+              style="font: 800 28px &quot;Barlow Condensed&quot;"
+            >
+              LANGUAGES
+            </h3>
+            <p class="intro">
+              Tamil (Read, Write, Speak) · English (Read, Write, Speak)
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-band" id="contact">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <div class="section-kicker" style="color: #fff">05 / Contact</div>
+            <h2 class="heading">LET'S CONNECT.</h2>
+            <p class="mb-0">
+              Open to learning, collaboration and developer opportunities.
+            </p>
+          </div>
+          <div class="col-lg-5">
+            <p class="mb-2">
+              Email:
+              <a class="contact-link" href="mailto:vvaarrunn26@gmail.com"
+                >vvaarrunn26@gmail.com</a
+              >
+            </p>
+            <p class="mb-2">
+              Phone:
+              <a class="contact-link" href="tel:9500778726">9500778726</a>
+            </p>
+            <a
+              class="contact-link me-3"
+              href="https://github.com/Varundev1715"
+              target="_blank"
+              >GitHub ↗</a
+            ><a
+              class="contact-link"
+              href="https://www.linkedin.com/in/varundev1715/"
+              target="_blank"
+              >LinkedIn ↗</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer>
+      <div class="container d-flex justify-content-between flex-wrap gap-2">
+        <span>© <span id="year"></span> VARUN S</span
+        ><span>BUILT WITH HTML · CSS · BOOTSTRAP</span>
+      </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+      document.querySelectorAll(".nav-link").forEach((a) =>
+        a.addEventListener("click", () => {
+          const n = document.querySelector(".navbar-collapse");
+          if (n.classList.contains("show"))
+            bootstrap.Collapse.getOrCreateInstance(n).hide();
+        }),
+      );
+    </script>
+  </body>
+</html>
